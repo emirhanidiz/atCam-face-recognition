@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition - Finished</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .home-link {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .home-link:hover {
+            color: #45a049;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            font-size: 1rem;
+            margin: 5px 0;
+        }
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 14px 20px;
+            margin: 10px 0;
+            border: none;
+            cursor: pointer;
+            width: 100px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+        }
+        a:hover {
+            color: #333;
+        }
+        .download-icon {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'home' %}" class="home-link">atCam</a>
+    <div class="container">
+        <h1>Face Recognition Finished</h1>
+        <p>Recognition is complete. The following faces were recognized:</p>
+        <ul>
+            {% for name in recognized_names %}
+            <li>{{ name }}</li>
+            {% endfor %}
+        </ul>
+        <p>The recognized faces have been saved to an Excel file: 
+            <a href="/media/recognized_faces.xlsx" download>
+                <span class="download-icon">📥</span>Download Excel
+            </a>
+        </p>
+    </div>
+
+        <script>
+        window.addEventListener("beforeunload", function (event) {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = '/media/recognized_faces.xlsx';
+            downloadLink.download = 'recognized_faces.xlsx';
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        });
+    </script>
+</body>
+</html>
